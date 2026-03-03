@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Holi Fest! 🎨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --blue: #00d2ff;
+            --yellow: #ffde59;
+            --green: #70e000;
+            --glass: rgba(255, 255, 255, 0.2);
+        }
+
+        body, html {
+            margin: 0; padding: 0; height: 100%;
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fff1f3 0%, #e0f7fa 100%);
+            background-attachment: fixed;
+            overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        /* 1. LIQUID INTRO */
+        #loader {
+            position: fixed; inset: 0; background: #fff;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 10000; transition: transform 0.8s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+        .liquid-container {
+            width: 250px; height: 12px; background: #eee;
+            border-radius: 20px; overflow: hidden; border: 2px solid var(--pink);
+        }
+        .liquid-fill {
+            width: 0%; height: 100%;
+            background: linear-gradient(90deg, var(--pink), var(--yellow), var(--blue), var(--green));
+            transition: width 0.1s linear;
+        }
+
+        /* 2. ULTIMATE IPHONE GLASS */
+        .glass-card {
+            width: 90%; max-width: 390px; height: 630px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(30px) saturate(180%);
+            -webkit-backdrop-filter: blur(30px) saturate(180%);
+            border-radius: 40px; border: 1px solid rgba(255,255,255,0.4);
+            box-shadow: 0 30px 70px rgba(0,0,0,0.1);
+            display: none; flex-direction: column; align-items: center;
+            padding: 30px; box-sizing: border-box; position: relative;
+        }
+
+        .page { display: none; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: space-around; }
+        .active-page { display: flex; animation: pageIn 0.6s ease; }
+
+        @keyframes pageIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+        /* Titles & Gifs */
+        .poke-title { font-family: 'Jua', sans-serif; font-size: 2.5rem; color: #333; text-shadow: 2px 2px #fff; }
+        .pokemon-gif { width: 180px; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2)); }
+
+        /* 3. HIGHLIGHTED BUTTONS (FIXED) */
+        .btn-tap {
+            background: var(--pink); color: white; border: none;
+            padding: 15px 40px; border-radius: 30px; font-weight: 700;
+            cursor: pointer; font-size: 1.1rem;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+            animation: breathe 1.5s infinite; transition: 0.3s;
+        }
+        .btn-tap:hover { transform: translateY(-3px) scale(1.05); background: #ff758c; }
+
+        @keyframes breathe {
+            0%, 100% { box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3); }
+            50% { box-shadow: 0 0 25px rgba(255, 77, 109, 0.7), 0 0 5px #fff; }
+        }
+
+        /* 4. POKÉ COLOR MATCH GAME */
+        .game-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 20px; }
+        .color-box {
+            width: 120px; height: 120px; border-radius: 20px;
+            cursor: pointer; border: 4px solid #fff; transition: transform 0.2s;
+            display: flex; justify-content: center; align-items: center; font-size: 2.5rem;
+        }
+        .color-box:active { transform: scale(0.9); }
+
+        .signature { font-size: 1.2rem; font-weight: bold; color: var(--pink); margin-top: auto; }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <img src="https://media.tenor.com/OnG_s_WvX-UAAAAi/hello-kitty-flower.gif" width="60" style="margin-bottom: 10px;">
+        <h3 style="color: var(--pink); font-weight: 300;">Poké Holi Spacial Loading...</h3>
+        <div class="liquid-container"><div class="liquid-fill" id="fill"></div></div>
+    </div>
+
+    <div class="glass-card" id="main-card">
+        
+        <div class="page active-page" id="p1">
+            <h1 class="poke-title" style="color: var(--yellow);">Pika Holi! ⚡</h1>
+            <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/025.png" class="pokemon-gif">
+            <p>Arre O Samba! <br> Holi ke colors ready hain?</p>
+            <button class="btn-tap" onclick="next(2)">Chalo Party Shuru Karein! ✨</button>
+        </div>
+
+        <div class="page" id="p2">
+            <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/001.png" class="pokemon-gif" style="width: 130px;">
+            <p style="font-style: italic; font-size: 1.2rem;">
+                "Holi kab hai, <br> Kab hai Holi??" 🔫
+            </p>
+            <img src="https://media.tenor.com/vHq9r_Fm4YcAAAAi/peach-cat-hug.gif" width="100">
+            <button class="btn-tap" style="background: #333; border: 2px solid gold; color: gold;" onclick="next(3)">Let's Play A Game! 🎮</button>
+        </div>
+
+        <div class="page" id="p3">
+            <h3>Match the Pokédex Color!</h3>
+            <p>Bulbasaur ka main color kaunsa hai?</p>
+            <div class="game-grid">
+                <div class="color-box" style="background: var(--pink);" onclick="check(false)">❌</div>
+                <div class="color-box" style="background: var(--blue);" onclick="check(false)">❌</div>
+                <div class="color-box" style="background: var(--green);" onclick="check(true)">✅</div>
+                <div class="color-box" style="background: var(--yellow);" onclick="check(false)">❌</div>
+            </div>
+            <p id="game-status"></p>
+            <button class="btn-tap" id="finish-btn" style="display:none;" onclick="next(4)">Final Splash 🌈</button>
+        </div>
+
+        <div class="page" id="p4">
+            <h1 class="poke-title" style="color: var(--pink);">Happy Holi!</h1>
+            <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/007.png" class="pokemon-gif">
+            <p>Bura Na Mano, Holi Hai! <br> Enioy with your friends!</p>
+            <div class="signature">— Rahul ki taraf se ❤️</div>
+        </div>
+
+    </div>
+
+    <script>
+        // Loading
+        let w = 0;
+        const fill = document.getElementById('fill');
+        const loader = document.getElementById('loader');
+        const t = setInterval(() => {
+            w += 2;
+            fill.style.width = w + '%';
+            if(w >= 100) {
+                clearInterval(t);
+                loader.style.transform = 'scale(0.1)';
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    document.getElementById('main-card').style.display = 'flex';
+                }, 800);
+            }
+        }, 40);
+
+        // Navigation
+        function next(n) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            document.getElementById('p' + n).classList.add('active-page');
+            if(n === 4) startColorRain();
+        }
+
+        // Game Logic
+        function check(isCorrect) {
+            const status = document.getElementById('game-status');
+            const finish = document.getElementById('finish-btn');
+            if(isCorrect) {
+                status.innerText = "Sahi Jawab! Bulbasaur is Green! 🍃";
+                status.style.color = "var(--green)";
+                finish.style.display = 'block';
+            } else {
+                status.innerText = "Galat! Firse try karo!";
+                status.style.color = "red";
+            }
+        }
+
+        // Color Rain
+        function startColorRain() {
+            const colors = ['#ff4d6d', '#00d2ff', '#ff9e00', '#70e000'];
+            setInterval(() => {
+                const d = document.createElement('div');
+                d.style.position = 'fixed'; d.style.width = '15px'; d.style.height = '15px';
+                d.style.background = colors[Math.floor(Math.random()*4)];
+                d.style.borderRadius = '50%'; d.style.left = Math.random()*100+'vw';
+                d.style.top = '-20px'; d.style.zIndex = '200';
+                d.style.transition = '5s linear';
+                document.body.appendChild(d);
+                setTimeout(() => d.style.top = '110vh', 10);
+                setTimeout(() => d.remove(), 5000);
+            }, 80);
+        }
+    </script>
+</body>
+</html>
